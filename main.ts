@@ -14,8 +14,8 @@
 // whole position would pay through the constant product, minus the coin's latest fee bps (the
 // hello fallbacks until a real trade reports them) and one tx fee. Against that, cost is the
 // fill's cost_lamports plus one tx fee. The whole position then sells
-//   - at +50% take profit (moderate slippage),
-//   - at -20% stop loss (full slippage, so the exit is never refused on price),
+//   - at +55% take profit (moderate slippage),
+//   - at -18% stop loss (full slippage, so the exit is never refused on price),
 //   - or once it has sat flat for MAX_HOLD_SLOTS without reaching either (moderate slippage), so
 //     dead positions free a slot and round trips keep completing: the guardrail needs at least
 //     20 coins round-tripped and drawdown at or under 50%.
@@ -128,8 +128,8 @@ await runBot({
       const net = q - ceilDiv(q * proto, BPS) - ceilDiv(q * creator, BPS) - txFee;
       const basis = pos.cost_lamports + txFee;
       let slip = -1;
-      if (net * 2n >= basis * 3n) slip = TP_SELL_SLIPPAGE_BPS; // net worth cost * 1.5 or more
-      else if (net * 5n <= basis * 4n) slip = SL_SELL_SLIPPAGE_BPS; // net worth cost * 0.8 or less
+      if (net * 20n >= basis * 31n) slip = TP_SELL_SLIPPAGE_BPS; // net worth cost * 1.55 or more
+      else if (net * 50n <= basis * 41n) slip = SL_SELL_SLIPPAGE_BPS; // net worth cost * 0.82 or less
       else if (state.slot - (opened.get(mint) ?? state.slot) >= MAX_HOLD_SLOTS) slip = FLAT_SELL_SLIPPAGE_BPS;
       if (slip < 0) continue;
       // Sell whole unless the curve's real SOL could not pay it out: clip to what it can, with
